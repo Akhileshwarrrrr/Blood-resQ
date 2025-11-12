@@ -1,77 +1,45 @@
-{%load static%}
+{% load static %}
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-  <head>
+<html lang="en">
+<head>
     <meta charset="utf-8">
-    <title></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Logged Out - Blood Bank</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        .logo{
-      
-  display: table;
-  margin-right: auto;
-  margin-left: auto;
-        }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg,#f5f7fa 0%,#e8ecf1 100%); min-height:100vh; display:flex; align-items:center; justify-content:center; }
+        .logout-card { background: #fff; border-radius:20px; padding:3rem; max-width:760px; width:100%; box-shadow:0 20px 60px rgba(0,0,0,0.08); text-align:center; }
+        .logout-illustration { width:110px; height:110px; border-radius:20px; display:inline-flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#dc3545,#c82333); color:#fff; font-size:3rem; box-shadow:0 8px 30px rgba(220,53,69,0.25); }
+        h1 { font-size:2.25rem; margin-top:1rem; color:#2d3748; }
+        p.lead { color:#718096; margin-top:.5rem; }
+        .btn-ghost { background:transparent; border:2px solid #e2e8f0; color:#2d3748; }
+        .btn-primary-ghost { background:linear-gradient(135deg,#dc3545,#c82333); color:#fff; border:none; }
+        .actions { margin-top:1.75rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+        .small-note { margin-top:1rem; color:#94a3b8; font-size:.9rem; }
+        @media (max-width:576px){ .logout-card{ padding:2rem; } h1{ font-size:1.6rem; } }
     </style>
-  </head>
-  <body>
-    {% include "blood/navbar.html" %}
-    <br><br><br><br><br><br>
-<div class="container"> 
-    
-    <!-- Middle Content Start -->
-    
-    <div class="vd_content-wrapper" style="min-height: 8px;">
-      <div class="vd_container" style="min-height: 8px;">
-        <div class="vd_content clearfix">
-          <div class="vd_content-section clearfix">
-            <div class="vd_register-page">
-              <div class="heading clearfix">
-                <div class="logo">
-                  <h2><img src="{% static "image/logout.png" %}" alt="logo"></h2>
-                </div>
-              </div>
-              <div class="panel widget">
-                <div class="panel-body">
-                  <div class="login-icon"> <i class="fa fa-sign-out"></i> </div>
-                  <h1 class="font-semibold text-center" style="font-size:52px">You Have Been Logged Out</h1>
-                  <form class="form-horizontal" action="#" role="form">
-                    <div class="form-group">
-                      <div class="col-md-12">
-                        <h4 class="text-center mgbt-xs-20">Thank you for using our website</h4>
-                       
+</head>
+<body>
+    <div class="logout-card">
+        <div class="logout-illustration"><i class="fas fa-sign-out-alt" aria-hidden="true"></i></div>
+        <h1>You have been logged out</h1>
+        <p class="lead">Thanks for visiting. Your session has ended successfully.</p>
 
-                      </div>
-                    </div>
-                   
-                  </form>
-                </div>
-              </div>
-              <!-- Panel Widget -->
-              
-            </div>
-            <!-- vd_login-page --> 
-            
-          </div>
-          <!-- .vd_content-section --> 
-          
+        <div class="actions">
+            <a href="/" class="btn btn-ghost">Go to Homepage</a>
+            <a href="/patient/patientlogin" class="btn btn-primary-ghost">Patient Login</a>
+            <a href="/donor/donorlogin" class="btn btn-ghost">Donor Login</a>
+            <a href="/adminlogin" class="btn btn-ghost">Admin Login</a>
         </div>
-        <!-- .vd_content --> 
-      </div>
-      <!-- .vd_container --> 
-    </div>
-    <!-- .vd_content-wrapper --> 
-    
-    <!-- Middle Content End --> 
-    
-  </div>
-<br><br><br>
-<br><br><br>
-{% include "blood/footer.html" %}
 
-  </body>
+        <div class="small-note">If you didn't sign out or think this is an error, please contact support.</div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    {% include "blood/footer.html" %}
+</body>
 </html>
-<!--
-developed By : sumit kumar
-facebook : fb.com/sumit.luv
-youtube : youtube.com/lazycoders
--->

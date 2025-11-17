@@ -35,7 +35,11 @@
                             </div>
                         </td>
                         <td>
-                            <img src="{% static t.profile_pic.url %}" alt="Profile" class="profile-img">
+                            {% if t.profile_pic %}
+                                <img src="{{ t.profile_pic.url }}" alt="Profile" class="profile-img">
+                            {% else %}
+                                <img src="{% static 'image/homepage.png' %}" alt="Profile" class="profile-img">
+                            {% endif %}
                         </td>
                         <td>
                             <span class="blood-badge">{{t.bloodgroup}}</span>

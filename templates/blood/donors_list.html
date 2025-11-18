@@ -1,0 +1,39 @@
+{% extends 'blood/adminbase.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container">
+    <h3 class="mt-4 mb-3">Available Donors</h3>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="thead-light">
+                <tr>
+                    <th>Name</th>
+                    <th>Profile</th>
+                    <th>Blood Group</th>
+                    <th>Address</th>
+                    <th>Mobile</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in donors %}
+                <tr>
+                    <td>{{ d.get_name }}</td>
+                    <td>
+                        {% if d.profile_pic %}
+                            <img src="{{ d.profile_pic.url }}" alt="Profile" style="height:40px;width:40px;object-fit:cover;border-radius:6px;" />
+                        {% else %}
+                            <img src="{% static 'image/homepage.png' %}" alt="Profile" style="height:40px;width:40px;object-fit:cover;border-radius:6px;" />
+                        {% endif %}
+                    </td>
+                    <td>{{ d.bloodgroup }}</td>
+                    <td>{{ d.address }}</td>
+                    <td>{{ d.mobile }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock content %}
